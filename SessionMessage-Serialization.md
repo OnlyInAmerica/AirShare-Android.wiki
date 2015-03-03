@@ -7,8 +7,8 @@ Every SessionMessage, regardless of type, has a basic byte format and JSON heade
 | Byte index | Description          | Notes                                           |
 |------------|----------------------|-------------------------------------------------|
 |      0     | Version              |                                                 |
-|     1-3    | JSON Header Length   | Max size 16.777216 MB                           |
-|     3-X    | JSON Header          | X is value specified by JSON Header Length      |
+|     1-4    | JSON Header Length   | uint32 -> Max size 4 GB                         |
+|     4-X    | JSON Header          | X is value specified by JSON Header Length      |
 |     X-Y    | Body                 | Y is specified in JSON Header as 'body-length'  |
 
 All integer values are *little endian*.
