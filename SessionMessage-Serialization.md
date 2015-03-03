@@ -15,26 +15,30 @@ All integer values are *little endian*.
 
 ### SessionMessage JSON Header
 
-| Key        | Description          | Notes                                           |
+| Key        | Example Value        | Notes                                           |
 |------------|----------------------|-------------------------------------------------|
-|     id     | Message Id           | Used for acknowledgement                        |
-|    type    | SessionMessage type  | Specifies message type                          |
-|body-length | Body Length          |                                                 |
+|     id     | '35a8aa74'           | Used for acknowledgement                        |
+|    type    | 'identity'           | Specifies message type                          |
+|body-length | '1024'               | '0' if no body                                  |
 
 ## IdentityMessage
 In addition to the SessionMessage JSON entries:
 
-| Key        | Description          | Notes                                           |
+| Key        | Example Value        | Notes                                           |
 |------------|----------------------|-------------------------------------------------|
 |    type    | 'identity'           |                                                 |
-|    alias   | username (optional)  |                                                 |
-|    pubkey  | public key           | Hex string                                      |
+|    alias   | 'octavio'            |                                                 |
+|    pubkey  | '7E9FD5E...'         | Hex string                                      |
+
+IdentityMessages have no body.
 
 ## FileTransferMessage
 In addition to the SessionMessage JSON entries:
 
-| Key        | Description          | Notes                                           |
-|--------------------------|----------------------|-------------------------------------------------|
+| Key                      | Example Value          | Notes                                           |
+|--------------------------|------------------------|-------------------------------------------------|
 |    type                  | 'filetransfer-offer', 'filetransfer-accept', or 'filetransfer'|        |
-|  filename                |file name and extension  |                                              |
-|filetransfer-offer-length | file length in bytes    | Used by offer and accept messages to indicate the file length to expect without including the actual contents in the message body |
+|  filename                |  'cats.jpg'            |                                              |
+|filetransfer-offer-length | '2863402'              | Used by offer and accept messages to indicate the file length to expect without including the actual contents in the message body |
+
+Offer and Accept messages have no body. The Transfer message includes the file contents in its body and forgoes the then-redundant 'filetransfer-offer-length' header.
