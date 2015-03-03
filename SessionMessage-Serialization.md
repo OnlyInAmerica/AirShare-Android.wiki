@@ -41,4 +41,4 @@ In addition to the SessionMessage JSON entries:
 |  filename                |  'cats.jpg'            |                                              |
 |filetransfer-offer-length | '2863402'              | Used by offer and accept messages to indicate the file length to expect without including the actual contents in the message body |
 
-Offer and Accept messages have no body. The Transfer message includes the file contents in its body and forgoes the then-redundant 'filetransfer-offer-length' header.
+'filetransfer-offer' and 'filetransfer-accept' messages have no body. The 'filetransfer' message includes the file contents in its body and forgoes the then-redundant 'filetransfer-offer-length' header.
